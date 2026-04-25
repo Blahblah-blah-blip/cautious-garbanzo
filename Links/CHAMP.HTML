@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Caramelo-Information</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    cursor: none;
+    background: black;
+}
+
+/* ---------------- TAP MUSIC ---------------- */
+.tap-music {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 18px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #00f5ff;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(0,245,255,0.4);
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: glowPulse 1.8s infinite;
+}
+
+.tap-music img {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.tap-music:hover img {
+    transform: scale(1.6);
+    filter: drop-shadow(0 0 10px #00f5ff);
+}
+
+@keyframes glowPulse {
+    50% { box-shadow: 0 0 25px rgba(0,245,255,0.5); }
+}
+
+/* ---------------- STARTUP ---------------- */
+.startup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #111, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.boot-box { text-align: center; }
+
+.startup h1 {
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: #00f5ff;
+    text-shadow: 0 0 15px #00f5ff;
+    margin-bottom: 20px;
+}
+
+.bar {
+    width: 280px;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0,245,255,0.3);
+}
+
+.fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #00f5ff, #0077ff);
+    transition: width 0.2s;
+}
+
+.startup p {
+    margin-top: 15px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.press {
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: rgba(0,245,255,0.85);
+    opacity: 0;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.4; }
+}
+
+/* ---------------- BACKGROUND ---------------- */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ---------------- PROFILE ---------------- */
+.profile {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: url('noFilter.webp') center/cover;
+    margin: auto;
+    box-shadow: 0 0 25px rgba(255,255,255,0.25);
+}
+
+h1 {
+    font-size: 42px;
+    margin: 20px 0 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+/* ---------------- LINKS ---------------- */
+.links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 260px;
+    margin: 10px auto;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    background: rgba(20,20,20,0.6);
+    border: 1px solid rgba(0,245,255,0.15);
+    transition: 0.25s ease;
+}
+
+.links a img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.links a:hover img {
+    transform: scale(1.8);
+    filter: drop-shadow(0 0 10px #00f5ff);
+}
+
+.links a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(0,245,255,0.25);
+}
+
+/* ---------------- CURSOR ---------------- */
+.cursor {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cursor-ring {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TAP MUSIC -->
+<div class="tap-music" id="tapMusic">
+    <img src="https://cdn-icons-png.flaticon.com/512/727/727245.png">
+    TAP TO PLAY MUSIC
+</div>
+
+<!-- STARTUP -->
+<div class="startup" id="startup">
+    <div class="boot-box">
+
+        <h1>SYSTEM BOOTING</h1>
+
+        <div class="bar">
+            <div class="fill" id="fill"></div>
+        </div>
+
+        <p id="status">Initializing...</p>
+
+        <div class="press" id="press">PRESS ANY KEY TO CONTINUE</div>
+
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="bg"></div>
+
+<div class="profile">
+
+    <div class="avatar"></div>
+
+    <h1>CHAMP</h1>
+
+    <div class="subtitle">
+        NO FEAR. NO LIMITS. ONLY DOMINANCE.
+    </div>
+
+    <div class="links">
+
+        <a href="https://www.youtube.com/@Raju.thangjam" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+            YOUTUBE →
+        </a>
+
+        <!-- 🔥 ROBLOX LINK -->
+        <a href="https://www.roblox.com" target="_blank">
+            
+            <!-- 🟡 OPTION 1 (CURRENT WORKING ICON) -->
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732245.png">
+
+            <!-- 🟢 OPTION 2 (YOUR OWN PNG) -->
+            <!-- 👉 PUT YOUR PNG FILE IN SAME FOLDER AS HTML -->
+            <!-- 👉 THEN UNCOMMENT THIS AND REPLACE ABOVE IMAGE -->
+            <!-- <img src="roblox.png"> -->
+
+            ROBLOX →
+        </a>
+
+        <a href="https://open.spotify.com" target="_blank">
+            <img src="https://cdn-icons-png.flaticon.com/512/174/174872.png">
+            SPOTIFY →
+        </a>
+
+    </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="freemusiclab-charming-phonk-i-free-background-music-i-free-music-lab-release-513626.mp3">
+</audio>
+
+<audio id="engineSound">
+  <source src="engine-start.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+<script>
+
+const tapMusic = document.getElementById("tapMusic");
+const music = document.getElementById("bgMusic");
+const startup = document.getElementById("startup");
+const fill = document.getElementById("fill");
+const status = document.getElementById("status");
+const press = document.getElementById("press");
+const engine = document.getElementById("engineSound");
+
+let musicUnlocked = false;
+
+/* MUSIC */
+tapMusic.addEventListener("click", () => {
+    music.play();
+    musicUnlocked = true;
+    tapMusic.remove();
+});
+
+/* BOOT */
+let progress = 0;
+
+const messages = [
+    "Initializing graphics...",
+    "Loading profile...",
+    "Syncing audio system...",
+    "Booting UI engine...",
+    "Finalizing..."
+];
+
+let msgIndex = 0;
+
+let loader = setInterval(() => {
+    progress += Math.floor(Math.random() * 8) + 3;
+
+    if (progress > 100) progress = 100;
+
+    fill.style.width = progress + "%";
+
+    if (progress > msgIndex * 20 && msgIndex < messages.length) {
+        status.innerText = messages[msgIndex];
+        msgIndex++;
+    }
+
+    if (progress === 100) {
+        clearInterval(loader);
+
+        status.innerText = "WELCOME";
+
+        engine.play();
+        if (musicUnlocked) music.play();
+
+        setTimeout(() => {
+            press.style.opacity = "1";
+        }, 900);
+
+        function enterSite() {
+            startup.style.opacity = "0";
+            setTimeout(() => startup.remove(), 600);
+        }
+
+        document.addEventListener("keydown", enterSite);
+        document.addEventListener("click", enterSite);
+    }
+}, 120);
+
+/* CURSOR */
+const cursor = document.querySelector(".cursor");
+const ring = document.querySelector(".cursor-ring");
+
+let x=0,y=0,rx=0,ry=0;
+
+document.addEventListener("mousemove",(e)=>{
+    x=e.clientX;
+    y=e.clientY;
+    cursor.style.left=x+"px";
+    cursor.style.top=y+"px";
+});
+
+function animate(){
+    rx+=(x-rx)*0.15;
+    ry+=(y-ry)*0.15;
+    ring.style.left=rx+"px";
+    ring.style.top=ry+"px";
+    requestAnimationFrame(animate);
+}
+animate();
+
+</script>
+
+</body>
+</html>
